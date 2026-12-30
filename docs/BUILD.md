@@ -55,6 +55,28 @@ files can keep the count unchanged for several minutes.
 2. Install `cias/vstriker.cia` with FBI.
 3. Sound requires `sdmc:/3ds/dspfirm.cdc` (dump it from the Rosalina menu).
 
+### SD card layout
+
+**Keep both `vstriker` folders, one inside the other.** All eight `.bin` files belong in `sdmc:/3ds/vstriker/vstriker/`. Copy the contents of `sdcard/` directly to the root of the card, without creating an extra `sdcard` folder.
+
+```text
+SD:/
+|-- 3ds/
+|   |-- dspfirm.cdc
+|   `-- vstriker/
+|       `-- vstriker/
+|           |-- program.bin
+|           |-- main_data.bin
+|           |-- copro_tables.bin
+|           |-- copro_data.bin
+|           |-- polygons.bin
+|           |-- textures.bin
+|           |-- sound_program.bin
+|           `-- samples.bin
+`-- cias/
+    `-- vstriker.cia
+```
+
 ## Troubleshooting
 - `'docker' is not recognized`: Docker Desktop is not installed, or the window
   was opened before the installation finished. Restart and try again.

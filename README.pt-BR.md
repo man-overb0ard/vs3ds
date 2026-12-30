@@ -35,6 +35,28 @@ No computador, use Windows x64, Linux ou macOS com [Docker](https://www.docker.c
 
 O ZIP do arcade fica no computador. O builder gera localmente o instalador e os dados para o cartão. Esses arquivos são de uso pessoal.
 
+### Estrutura do cartão SD
+
+**Mantenha as duas pastas `vstriker`, uma dentro da outra.** Os oito arquivos `.bin` ficam em `sdmc:/3ds/vstriker/vstriker/`. Copie o conteúdo de `sdcard/` para a raiz do cartão, sem criar uma pasta chamada `sdcard` nele.
+
+```text
+SD:/
+|-- 3ds/
+|   |-- dspfirm.cdc
+|   `-- vstriker/
+|       `-- vstriker/
+|           |-- program.bin
+|           |-- main_data.bin
+|           |-- copro_tables.bin
+|           |-- copro_data.bin
+|           |-- polygons.bin
+|           |-- textures.bin
+|           |-- sound_program.bin
+|           `-- samples.bin
+`-- cias/
+    `-- vstriker.cia
+```
+
 ## Controles
 
 | Botão | Ataque | Defesa | Bola no ar |

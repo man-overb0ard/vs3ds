@@ -36,6 +36,28 @@
 
 The builder produces the installer and game data locally. Keep both on your own device. The original ZIP stays on your computer.
 
+### SD card layout
+
+**Keep both `vstriker` folders, one inside the other.** All eight `.bin` files belong in `sdmc:/3ds/vstriker/vstriker/`. Copy the contents of `sdcard/` directly to the root of the card, without creating an extra `sdcard` folder.
+
+```text
+SD:/
+|-- 3ds/
+|   |-- dspfirm.cdc
+|   `-- vstriker/
+|       `-- vstriker/
+|           |-- program.bin
+|           |-- main_data.bin
+|           |-- copro_tables.bin
+|           |-- copro_data.bin
+|           |-- polygons.bin
+|           |-- textures.bin
+|           |-- sound_program.bin
+|           `-- samples.bin
+`-- cias/
+    `-- vstriker.cia
+```
+
 ## Controls
 
 | Button | In possession | Defending | Ball in the air |
