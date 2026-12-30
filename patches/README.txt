@@ -1,3 +1,6 @@
+Download the patch / Baixe o patch
+https://github.com/man-overb0ard/vs3ds/releases/tag/v1.0
+
 1.0 Public
 
 Keep exactly one cumulative .patch file in this folder.

@@ -12,7 +12,7 @@
 
 **vs3ds** brings SEGA AM2’s original *Virtua Striker* (Model 2B, Rev A) to the New Nintendo 3DS family. Pick your team, chase a last-minute winner and watch the replay. No coins needed.
 
-> **1.0 Public** · You need the builder, one cumulative patch and your own arcade dump. The game cannot be built until the patch is available in [patches/](patches/).
+> [**1.0 Public · Download builder and patch**](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.0) · Bring your own Rev A arcade dump.
 
 ## Features
 
@@ -27,9 +27,11 @@
 
 **Computer** · Windows x64, Linux or macOS with Docker, internet access and at least 8 GB of memory available to Docker. See the [setup guide](docs/BUILD.md) before your first build.
 
-1. Choose **Code → Download ZIP** and extract the builder on your computer.
+Building takes about **15–30 minutes**, depending on your computer. The first run may take longer while Docker downloads the toolchain image.
+
+1. Download `vs3ds-builder.zip` and `vs3ds-1.0-public.patch` from [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.0). Extract the builder ZIP.
 2. Put your own **Rev A** arcade dump in `rom/vstriker.zip`. Leave it zipped.
-3. Check [patches/](patches/) for the **1.0 Public** cumulative patch. If you downloaded it separately, place it there. Keep exactly one `.patch` file there.
+3. Place `vs3ds-1.0-public.patch` in the builder’s `patches/` folder. Keep exactly one `.patch` file there.
 4. Start Docker. On Windows, double-click `build.bat`. On Linux or macOS, run `bash build.sh` from the project folder.
 5. When the builder reports **DONE**, copy the `3ds` and `cias` folders from `sdcard/` to the root of your SD card. Merge existing folders.
 6. Install `cias/vstriker.cia` with FBI. For sound, use Rosalina to dump the DSP firmware if `sdmc:/3ds/dspfirm.cdc` is missing.

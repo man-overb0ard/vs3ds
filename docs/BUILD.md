@@ -25,13 +25,13 @@ Virtualization must be enabled in the BIOS (it usually already is).
 Windows on ARM (Snapdragon) has not been tested.
 
 ## Build
-You need **two files** before building. Without the patch nothing can be built.
+Download `vs3ds-builder.zip` and `vs3ds-1.0-public.patch` from [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.0). Extract the builder ZIP.
 
 1. Put your `vstriker.zip` in the `rom/` folder.
 2. Place the cumulative patch for your version in `patches/`. Replace it when upgrading. Never stack patches.
 3. Windows: double-click `build.bat`. Linux/macOS: run `bash build.sh`.
 
-Allow extra time for compilation, especially on the first run. Docker downloads the toolchain image and builds ARM11 code locally.
+Building takes about **15–30 minutes**, depending on your computer. The first run may take longer while Docker downloads the toolchain image.
 
 During compilation
 - `gen/model2_shbin.s: Warning: end of file in comment` is harmless.

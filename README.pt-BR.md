@@ -11,7 +11,7 @@
 
 O **vs3ds** traz o *Virtua Striker* original dos fliperamas da SEGA AM2 (Model 2B, Rev A) para a família New Nintendo 3DS. Escolha sua seleção, tente virar o jogo nos acréscimos e reveja o gol no replay.
 
-> **1.0 Public** · Você precisa do builder, de um patch cumulativo e da sua própria cópia do jogo. A compilação só funciona quando o patch estiver disponível em [patches/](patches/).
+> [**1.0 Public · Baixar builder e patch**](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.0) · Você precisa da sua própria cópia do arcade Rev A.
 
 ## Recursos
 
@@ -26,9 +26,11 @@ Você precisa de um **New Nintendo 3DS, New Nintendo 3DS XL ou New Nintendo 2DS 
 
 No computador, use Windows x64, Linux ou macOS com [Docker](https://www.docker.com/products/docker-desktop/), internet e pelo menos 8 GB de memória disponíveis para o Docker. No Windows 11, se precisar habilitar o WSL, execute `wsl --install --no-distribution` no PowerShell como administrador e reinicie antes de instalar o Docker Desktop.
 
-1. No GitHub, clique em **Code → Download ZIP**. Extraia o ZIP do projeto no computador.
+A compilação leva cerca de **15 a 30 minutos**, dependendo do computador. Na primeira execução, o download da imagem do Docker pode levar mais tempo.
+
+1. Em [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.0), baixe `vs3ds-builder.zip` e `vs3ds-1.0-public.patch`. Extraia o ZIP do builder.
 2. Coloque sua cópia do arcade **Rev A** em `rom/vstriker.zip`. Mantenha esse ZIP fechado.
-3. Confira se o patch cumulativo **1.0 Public** está em [patches/](patches/). Se você o baixou separadamente, coloque-o ali. Mantenha apenas um arquivo `.patch`.
+3. Coloque `vs3ds-1.0-public.patch` na pasta `patches/` do builder. Mantenha apenas um arquivo `.patch` ali.
 4. Inicie o Docker. No Windows, dê dois cliques em `build.bat`. No Linux ou macOS, abra um terminal na pasta do projeto e execute `bash build.sh`.
 5. Aguarde **DONE**. Copie as pastas `3ds` e `cias` que estão dentro de `sdcard/` para a raiz do cartão SD. Mescle as pastas existentes.
 6. No console, instale `cias/vstriker.cia` com o FBI. Para o som funcionar, confira se existe `sdmc:/3ds/dspfirm.cdc`. Se faltar, use a opção de extrair o firmware DSP no menu Rosalina.
