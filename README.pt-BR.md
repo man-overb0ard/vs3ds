@@ -1,0 +1,62 @@
+<h1 align="center">Virtua Striker para New Nintendo 3DS</h1>
+<p align="center"><strong>Dois minutos no relógio. Fichas infinitas.</strong></p>
+<p align="center">
+  <a href="#instalação">Instalação</a> ·
+  <a href="#recursos">Recursos</a> ·
+  <a href="#controles">Controles</a> ·
+  <a href="#solução-de-problemas">Solução de problemas</a> ·
+  <a href="README.md">English</a>
+</p>
+<p align="center"><img src="docs/vs3ds.png" width="640" alt="Virtua Striker em um New Nintendo 3DS no gramado de um estádio iluminado"></p>
+
+O **vs3ds** traz o *Virtua Striker* original dos fliperamas da SEGA AM2 (Model 2B, Rev A) para a família New Nintendo 3DS. Escolha sua seleção, tente virar o jogo nos acréscimos e reveja o gol no replay.
+
+> **1.0 Public** · Você precisa do builder, de um patch cumulativo e da sua própria cópia do jogo. A compilação só funciona quando o patch estiver disponível em [patches/](patches/).
+
+## Recursos
+
+- Código nativo para ARM11 gerado no seu computador e gráficos 3D pela PICA200.
+- Partida na tela superior, com placar, relógio e radar na inferior. Aperte SELECT para reunir tudo em uma tela.
+- Quatro dificuldades ao iniciar o jogo. Escolha Easy, Normal, Hard ou Coin Eater. A seleção começa em Normal a cada inicialização.
+- Fichas infinitas, pausa, replays dos gols e Goal Rush ao fim da partida.
+
+## Instalação
+
+Você precisa de um **New Nintendo 3DS, New Nintendo 3DS XL ou New Nintendo 2DS XL** com custom firmware. Os modelos antigos ficam de fora.
+
+No computador, use Windows x64, Linux ou macOS com [Docker](https://www.docker.com/products/docker-desktop/), internet e pelo menos 8 GB de memória disponíveis para o Docker. No Windows 11, se precisar habilitar o WSL, execute `wsl --install --no-distribution` no PowerShell como administrador e reinicie antes de instalar o Docker Desktop.
+
+1. No GitHub, clique em **Code → Download ZIP**. Extraia o ZIP do projeto no computador.
+2. Coloque sua cópia do arcade **Rev A** em `rom/vstriker.zip`. Mantenha esse ZIP fechado.
+3. Confira se o patch cumulativo **1.0 Public** está em [patches/](patches/). Se você o baixou separadamente, coloque-o ali. Mantenha apenas um arquivo `.patch`.
+4. Inicie o Docker. No Windows, dê dois cliques em `build.bat`. No Linux ou macOS, abra um terminal na pasta do projeto e execute `bash build.sh`.
+5. Aguarde **DONE**. Copie as pastas `3ds` e `cias` que estão dentro de `sdcard/` para a raiz do cartão SD. Mescle as pastas existentes.
+6. No console, instale `cias/vstriker.cia` com o FBI. Para o som funcionar, confira se existe `sdmc:/3ds/dspfirm.cdc`. Se faltar, use a opção de extrair o firmware DSP no menu Rosalina.
+
+O ZIP do arcade fica no computador. O builder gera localmente o instalador e os dados para o cartão. Esses arquivos são de uso pessoal.
+
+## Controles
+
+| Botão | Ataque | Defesa | Bola no ar |
+| --- | --- | --- | --- |
+| Analógico ou direcional | Mover | Mover | Mover |
+| A | Chute | — | Chute de primeira |
+| B | Passe longo ou cruzamento | — | Cabeceio longo |
+| Y | Passe curto | Carrinho | Cabeceio curto |
+
+Escolha a dificuldade com **↑ / ↓** e confirme com **START**. Durante a partida, **START** pausa ou retoma, **SELECT** liga ou desliga a tela inferior e **HOME** fecha o jogo.
+
+## Solução de problemas
+
+- **Docker não responde** — aguarde a inicialização do mecanismo do Docker. No Windows, verifique se está usando contêineres Linux.
+- **Erro de patch** — confira se existe exatamente um arquivo `.patch` na pasta `patches/`.
+- **Compilação parece parada** — algumas etapas passam vários minutos sem imprimir mensagens. Consulte o [guia do builder](docs/BUILD.md) para acompanhar o progresso.
+- **Jogo instalado sem os dados** — confirme que os oito arquivos `.bin` estão em `sdmc:/3ds/vstriker/vstriker/`. A repetição do nome é intencional.
+
+Para relatar um problema, informe o modelo do console, a versão do patch e como reproduzir o erro. Evite anexar ROMs, arquivos gerados ou dados pessoais.
+
+## Créditos e aviso legal
+
+Direção, design e testes no console por **João Boccoli**, com programação assistida por ChatGPT, Codex e Claude. Veja os [créditos completos](README.md#credits), a [licença da base](docs/licenses/LICENSE) e os [avisos de terceiros](docs/licenses/THIRD_PARTY.md).
+
+Projeto independente de fãs, sem vínculo com a SEGA ou a Nintendo. O jogo e as marcas pertencem aos respectivos titulares. O repositório não distribui a ROM, a CIA pronta nem os dados extraídos do jogo.

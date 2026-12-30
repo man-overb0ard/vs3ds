@@ -1,0 +1,17 @@
+rom/*
+!rom/README.txt
+sdcard/
+
+*.zip
+*.bin
+*.cia
+*.3dsx
+*.elf
+*.log
+*log*.txt
+rom_cache/
+build_*/
+.DS_Store
+.env
+
+*.patch
