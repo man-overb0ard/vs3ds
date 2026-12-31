@@ -25,7 +25,7 @@ Virtualization must be enabled in the BIOS (it usually already is).
 Windows on ARM (Snapdragon) has not been tested.
 
 ## Build
-Download `vs3ds-builder.zip` and `vs3ds-1.1-public.patch` from [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.1). Extract the builder ZIP.
+Download `vs3ds-builder.zip` and `vs3ds-1.2-public.patch` from [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.2). Extract the builder ZIP. The 1.2 patch includes the performance profiles and requires devkitARM GCC 16.1.0 for the optimized build.
 
 1. Put your `vstriker.zip` in the `rom/` folder.
 2. Place the cumulative patch for your version in `patches/`. Replace it when upgrading. Never stack patches.

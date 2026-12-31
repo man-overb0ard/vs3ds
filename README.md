@@ -12,16 +12,18 @@
 
 **vs3ds** brings SEGA AM2’s original *Virtua Striker* (Model 2B, Rev A) to the New Nintendo 3DS family. Pick your team, chase a last-minute winner and watch the replay. No coins needed.
 
-> [**1.1 Public · Download builder and patch**](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.1) · Bring your own Rev A arcade dump.
+> [**1.2 Public · Download builder and patch**](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.2) · Bring your own Rev A arcade dump.
 
 ## Features
 
 - Native ARM11 code generated on your computer, with 3D rendering on the PICA200.
 - Keep the action on the top screen and follow the score, clock and radar below. Press SELECT to put everything on one screen.
-- Choose Easy, Normal, Hard or Coin Eater at startup. Each launch starts on Normal.
+- Choose Easy, Normal, Hard or Coin Eater at startup. The first launch defaults to Normal.
 - Free play, pause, goal replays and the end-of-match Goal Rush sequence.
-- Optional widescreen shows more of the pitch on both sides. The game starts in 4:3.
+- Optional widescreen shows more of the pitch on both sides. Goal Rush now follows your widescreen setting.
 - Toggle a small frame counter in the upper-right corner.
+- Quit with HOME to save your confirmed difficulty, widescreen, FPS counter and bottom screen preferences in `settings.txt`.
+- Version 1.2 uses profile-guided optimization for smoother matches and restores the four corner flags.
 
 ## Installation
 
@@ -31,9 +33,9 @@
 
 Building takes about **15–30 minutes**, depending on your computer. The first run may take longer while Docker downloads the toolchain image.
 
-1. Download `vs3ds-builder.zip` and `vs3ds-1.1-public.patch` from [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.1). Extract the builder ZIP.
+1. Download `vs3ds-builder.zip` and `vs3ds-1.2-public.patch` from [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.2). Extract the builder ZIP.
 2. Put your own **Rev A** arcade dump in `rom/vstriker.zip`. Leave it zipped.
-3. Place `vs3ds-1.1-public.patch` in the builder’s `patches/` folder. Keep exactly one `.patch` file there.
+3. Place `vs3ds-1.2-public.patch` in the builder’s `patches/` folder. Keep exactly one `.patch` file there.
 4. Start Docker. On Windows, double-click `build.bat`. On Linux or macOS, run `bash build.sh` from the project folder.
 5. When the builder reports **DONE**, copy the `3ds` and `cias` folders from `sdcard/` to the root of your SD card. Merge existing folders.
 6. Install `cias/vstriker.cia` with FBI. For sound, use Rosalina to dump the DSP firmware if `sdmc:/3ds/dspfirm.cdc` is missing.
