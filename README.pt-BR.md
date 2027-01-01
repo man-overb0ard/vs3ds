@@ -7,11 +7,11 @@
   <a href="#solução-de-problemas">Solução de problemas</a> ·
   <a href="README.md">English</a>
 </p>
-<p align="center"><img src="docs/vs3ds.png" width="640" alt="Virtua Striker em um New Nintendo 3DS no gramado de um estádio iluminado"></p>
+<p align="center"><img src="docs/vs3ds-1.3.png" width="900" alt="Virtua Striker em um New Nintendo 3DS no gramado de um estádio iluminado"></p>
 
 O **vs3ds** traz o *Virtua Striker* original dos fliperamas da SEGA AM2 (Model 2B, Rev A) para a família New Nintendo 3DS. Escolha sua seleção, tente virar o jogo nos acréscimos e reveja o gol no replay.
 
-> [**1.2 Public · Baixar builder e patch**](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.2) · Você precisa da sua própria cópia do arcade Rev A.
+> [**1.3 Final · Baixar builder e patch**](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.3) · Você precisa da sua própria cópia do arcade Rev A.
 
 ## Recursos
 
@@ -19,8 +19,15 @@ O **vs3ds** traz o *Virtua Striker* original dos fliperamas da SEGA AM2 (Model 2
 - Partida na tela superior, com placar, relógio e radar na inferior. Aperte SELECT para reunir tudo em uma tela.
 - Quatro dificuldades ao iniciar o jogo. Escolha Easy, Normal, Hard ou Coin Eater. Na primeira vez, a seleção começa em Normal.
 - Fichas infinitas, pausa, replays dos gols e Goal Rush ao fim da partida.
-- O modo widescreen mostra mais campo nas laterais. O Goal Rush também acompanha essa escolha.
-- Contador de quadros opcional no canto superior direito.
+- O jogo abre em widescreen no primeiro uso. ZL alterna para o formato original 4:3. As preferências da 1.2 são preservadas.
+- Ajuste a profundidade com o controle deslizante de 3D no New Nintendo 3DS e XL. Abaixe até o fim para voltar ao 2D. No New Nintendo 2DS XL, o jogo roda em 2D.
+- O estádio completo voltou, com os dois anéis de arquibancadas. Seleção de times, chaveamento e entrada de nome ganharam fundos em widescreen.
+
+### Performance Mode durante a partida
+
+Aperte **ZR** para ocultar as bandeiras e os mastros da torcida, as placas giratórias atrás dos dois gols e as torres de iluminação. Isso reduz a quantidade de geometria do estádio que o jogo processa. Os dois anéis da arquibancada, as quatro bandeirinhas de escanteio e as redes continuam no lugar.
+
+Aperte **ZR** de novo para restaurar os detalhes sem reiniciar a partida. O modo começa desligado. Experimente com o 3D ou o widescreen ligado e use **X** para comparar a taxa de quadros. O ganho varia conforme a cena.
 
 ## Instalação
 
@@ -30,9 +37,9 @@ No computador, use Windows x64, Linux ou macOS com [Docker](https://www.docker.c
 
 A compilação leva cerca de **15 a 30 minutos**, dependendo do computador. Na primeira execução, o download da imagem do Docker pode levar mais tempo.
 
-1. Em [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.2), baixe `vs3ds-builder.zip` e `vs3ds-1.2-public.patch`. Extraia o ZIP do builder.
+1. Em [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.3), baixe `vs3ds-builder-1.3.zip` e `vs3ds-1.3-final-release.patch`. Extraia o ZIP do builder.
 2. Coloque sua cópia do arcade **Rev A** em `rom/vstriker.zip`. Mantenha esse ZIP fechado.
-3. Coloque `vs3ds-1.2-public.patch` na pasta `patches/` do builder. Mantenha apenas um arquivo `.patch` ali.
+3. Coloque `vs3ds-1.3-final-release.patch` na pasta `patches/` do builder. Mantenha apenas um arquivo `.patch` ali.
 4. Inicie o Docker. No Windows, dê dois cliques em `build.bat`. No Linux ou macOS, abra um terminal na pasta do projeto e execute `bash build.sh`.
 5. Aguarde **DONE**. Copie as pastas `3ds` e `cias` que estão dentro de `sdcard/` para a raiz do cartão SD. Mescle as pastas existentes.
 6. No console, instale `cias/vstriker.cia` com o FBI. Para o som funcionar, confira se existe `sdmc:/3ds/dspfirm.cdc`. Se faltar, use a opção de extrair o firmware DSP no menu Rosalina.
@@ -70,14 +77,13 @@ SD:/
 | B | Passe longo ou cruzamento | — | Cabeceio longo |
 | Y | Passe curto | Carrinho | Cabeceio curto |
 
-Escolha a dificuldade com **↑ / ↓** e confirme com **START**. Durante a partida, **START** pausa ou retoma, **SELECT** liga ou desliga a tela inferior e **HOME** fecha o jogo e salva a dificuldade confirmada, o modo widescreen, o contador de FPS e a preferência de tela inferior em `settings.txt`.
-
-A versão 1.2 usa otimização guiada por perfil para melhorar a fluidez e traz de volta as quatro bandeirinhas de escanteio.
+Escolha a dificuldade com **↑ / ↓** e confirme com **START**. Durante a partida, **START** pausa ou retoma, **SELECT** liga ou desliga a tela inferior e **HOME** fecha o jogo e salva a dificuldade confirmada, o modo widescreen, o Performance Mode, o contador de FPS e a preferência de tela inferior em `settings.txt`.
 
 | Atalho | Função |
 | --- | --- |
 | **ZL** | Alterna entre 4:3 e widescreen durante a partida. |
-| **ZR** | Mostra ou oculta a taxa de quadros. O número amarelo é atualizado a cada segundo. |
+| **ZR** | Liga ou desliga o Performance Mode durante a partida. |
+| **X** | Mostra ou oculta a taxa de quadros. O número amarelo é atualizado a cada segundo. |
 | **L + R** | Na seleção de times, aperte os dois juntos uma vez para desbloquear e selecionar o **F.C. SEGA**. |
 
 O atalho executa o código do arcade. Ele aperta START em **Espanha → Inglaterra → Alemanha → Argentina** e seleciona o F.C. SEGA abaixo da Coreia. Aguarde cerca de um segundo até o cursor terminar o percurso.

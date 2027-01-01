@@ -1,7 +1,7 @@
 Download the patch / Baixe o patch
-https://github.com/man-overb0ard/vs3ds/releases/tag/v1.1
+https://github.com/man-overb0ard/vs3ds/releases/tag/v1.3
 
-1.1 Public
+1.3 Final
 
 Keep exactly one cumulative .patch file in this folder.
 If you only see this README, the patch is missing. The builder needs it to run.

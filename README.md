@@ -8,11 +8,11 @@
   <a href="#credits">Credits</a> ·
   <a href="README.pt-BR.md">Português</a>
 </p>
-<p align="center"><img src="docs/vs3ds.png" width="640" alt="Virtua Striker on a New Nintendo 3DS under stadium floodlights"></p>
+<p align="center"><img src="docs/vs3ds-1.3.png" width="900" alt="Virtua Striker on a New Nintendo 3DS under stadium floodlights"></p>
 
 **vs3ds** brings SEGA AM2’s original *Virtua Striker* (Model 2B, Rev A) to the New Nintendo 3DS family. Pick your team, chase a last-minute winner and watch the replay. No coins needed.
 
-> [**1.2 Public · Download builder and patch**](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.2) · Bring your own Rev A arcade dump.
+> [**1.3 Final · Download builder and patch**](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.3) · Bring your own Rev A arcade dump.
 
 ## Features
 
@@ -20,10 +20,16 @@
 - Keep the action on the top screen and follow the score, clock and radar below. Press SELECT to put everything on one screen.
 - Choose Easy, Normal, Hard or Coin Eater at startup. The first launch defaults to Normal.
 - Free play, pause, goal replays and the end-of-match Goal Rush sequence.
-- Optional widescreen shows more of the pitch on both sides. Goal Rush now follows your widescreen setting.
-- Toggle a small frame counter in the upper-right corner.
-- Quit with HOME to save your confirmed difficulty, widescreen, FPS counter and bottom screen preferences in `settings.txt`.
-- Version 1.2 uses profile-guided optimization for smoother matches and restores the four corner flags.
+- Widescreen is the default on first launch. ZL toggles the original 4:3 view. Existing 1.2 preferences carry over.
+- Move the 3D slider to adjust depth on New Nintendo 3DS and XL. Slide it down to return to 2D. New Nintendo 2DS XL plays in 2D.
+- Quit with HOME to save your confirmed difficulty, widescreen, Performance Mode, FPS counter and bottom screen preferences in `settings.txt`.
+- The full stadium returns with both tiers of stands. Team selection, the tournament bracket and name entry now have widescreen backgrounds.
+
+### Performance Mode on the fly
+
+Press **ZR** during play to hide the crowd flags and their poles, the rotating advertising boards behind both goals and the floodlight towers. This reduces the amount of stadium geometry the game processes. Both tiers, all four corner flags and the goal nets stay in place.
+
+Press **ZR** again to restore the details without restarting the match. The mode starts off. Try it with 3D or widescreen enabled and press **X** to compare the frame rate. Results vary by scene.
 
 ## Installation
 
@@ -33,9 +39,9 @@
 
 Building takes about **15–30 minutes**, depending on your computer. The first run may take longer while Docker downloads the toolchain image.
 
-1. Download `vs3ds-builder.zip` and `vs3ds-1.2-public.patch` from [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.2). Extract the builder ZIP.
+1. Download `vs3ds-builder-1.3.zip` and `vs3ds-1.3-final-release.patch` from [Releases](https://github.com/man-overb0ard/vs3ds/releases/tag/v1.3). Extract the builder ZIP.
 2. Put your own **Rev A** arcade dump in `rom/vstriker.zip`. Leave it zipped.
-3. Place `vs3ds-1.2-public.patch` in the builder’s `patches/` folder. Keep exactly one `.patch` file there.
+3. Place `vs3ds-1.3-final-release.patch` in the builder’s `patches/` folder. Keep exactly one `.patch` file there.
 4. Start Docker. On Windows, double-click `build.bat`. On Linux or macOS, run `bash build.sh` from the project folder.
 5. When the builder reports **DONE**, copy the `3ds` and `cias` folders from `sdcard/` to the root of your SD card. Merge existing folders.
 6. Install `cias/vstriker.cia` with FBI. For sound, use Rosalina to dump the DSP firmware if `sdmc:/3ds/dspfirm.cdc` is missing.
@@ -78,7 +84,8 @@ Use **↑ / ↓** to select difficulty and **START** to confirm. During a match,
 | Shortcut | Action |
 | --- | --- |
 | **ZL** | Switch between 4:3 and widescreen during play. |
-| **ZR** | Show or hide the frame rate. The yellow number updates once a second. |
+| **ZR** | Toggle Performance Mode during play. |
+| **X** | Show or hide the frame rate. The yellow number updates once a second. |
 | **L + R** | On the team selection screen, press both together once to unlock and select **F.C. SEGA**. |
 
 The shortcut enters the arcade code for you. It presses START on **Spain → England → Germany → Argentina**, then selects F.C. SEGA below Korea. Allow about a second for the cursor to finish moving.
